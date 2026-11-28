@@ -30,6 +30,8 @@ use Pterodactyl\Notifications\SendPasswordReset as ResetPasswordNotification;
  * @property string $uuid
  * @property string $username
  * @property string $email
+ * @property string|null $avatar_path
+ * @property string|null $avatar_url
  * @property string|null $name_first
  * @property string|null $name_last
  * @property string $password
@@ -203,7 +205,8 @@ class User extends Model implements
      */
     public function toVueObject(): array
     {
-        return Collection::make($this->toArray())->except(['id', 'external_id'])->toArray();
+        return Collection::make($this->toArray())->except(['id', 'external_id', 'avatar_path'])
+            ->put('avatar_url', $this->avatar_url)->toArray();
     }
 
     /**
@@ -219,6 +222,11 @@ class User extends Model implements
             ->log();
 
         $this->notify(new ResetPasswordNotification($token));
+    }
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        return $this->avatar_path ? '/storage/' . $this->avatar_path : null;
     }
 
     /**

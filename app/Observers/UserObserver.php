@@ -4,6 +4,8 @@ namespace Pterodactyl\Observers;
 
 use Pterodactyl\Events;
 use Pterodactyl\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class UserObserver
 {
@@ -39,5 +41,13 @@ class UserObserver
     public function deleted(User $user): void
     {
         event(new Events\User\Deleted($user));
+        if ($path = $user->avatar_path) {
+            $delete = fn () => Storage::disk('public')->delete($path);
+            if (DB::transactionLevel() > 0) {
+                DB::afterCommit($delete);
+            } else {
+                $delete();
+            }
+        }
     }
 }

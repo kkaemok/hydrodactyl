@@ -47,6 +47,8 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
         Route::post('/two-factor/disable', [Client\TwoFactorController::class, 'delete']);
     });
 
+    Route::post('/avatar', [Client\AvatarController::class, 'store'])->middleware('throttle:10,1');
+    Route::delete('/avatar', [Client\AvatarController::class, 'destroy'])->middleware('throttle:10,1');
     Route::put('/name', [Client\AccountController::class, 'updateName'])->name('api:client.account.update-name');
     Route::put('/email', [Client\AccountController::class, 'updateEmail'])->name('api:client.account.update-email');
     Route::put('/password', [Client\AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
