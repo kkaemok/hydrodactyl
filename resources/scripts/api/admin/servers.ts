@@ -110,7 +110,7 @@ export const deleteServer = (id: number | string, force = false): Promise<void> 
     http.delete(`/admin/api/servers/${id}`, { data: { force_delete: force } }).then(() => undefined);
 
 export const searchUsers = (term: string): Promise<UserSearchResult[]> =>
-    http.get('/admin/users/accounts.json', { params: { 'filter[email]': term, page: 1 } }).then(({ data }) => data);
+    http.get('/admin/users/accounts.json', { params: { 'filter[search]': term, page: 1 } }).then(({ data }) => data);
 
 export interface ServerAllocationOption {
     id: number;

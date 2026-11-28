@@ -7,6 +7,7 @@ use Pterodactyl\Models\User;
 use Pterodactyl\Models\Model;
 use Illuminate\Support\Collection;
 use Spatie\QueryBuilder\QueryBuilder;
+use Spatie\QueryBuilder\AllowedFilter;
 use Pterodactyl\Http\Controllers\Controller;
 
 class UserController extends Controller
@@ -17,7 +18,18 @@ class UserController extends Controller
      */
     public function json(Request $request): Model|Collection
     {
-        $users = QueryBuilder::for(User::query())->allowedFilters(['email'])->paginate(25);
+        $users = QueryBuilder::for(User::query())->allowedFilters([
+            'email',
+            AllowedFilter::callback('search', function ($query, $value) {
+                $term = trim(is_array($value) ? implode(',', $value) : (string) $value);
+                $query->where(fn ($query) => $query
+                    ->where('username', 'like', "%{$term}%")
+                    ->orWhere('email', 'like', "%{$term}%")
+                    ->orWhere('name_first', 'like', "%{$term}%")
+                    ->orWhere('name_last', 'like', "%{$term}%")
+                    ->orWhereRaw("CONCAT_WS(' ', name_first, name_last) LIKE ?", ["%{$term}%"]));
+            }),
+        ])->paginate(25);
 
         // Handle single user requests.
         if ($request->query('user_id')) {

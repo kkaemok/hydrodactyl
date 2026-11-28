@@ -74,7 +74,10 @@ class UserController extends Controller
                 AllowedFilter::callback('search', function ($query, $value) {
                     $query->where(function ($query) use ($value) {
                         $query->where('users.username', 'like', "%{$value}%")
-                            ->orWhere('users.email', 'like', "%{$value}%");
+                            ->orWhere('users.email', 'like', "%{$value}%")
+                            ->orWhere('users.name_first', 'like', "%{$value}%")
+                            ->orWhere('users.name_last', 'like', "%{$value}%")
+                            ->orWhereRaw("CONCAT_WS(' ', users.name_first, users.name_last) LIKE ?", ["%{$value}%"]);
                     });
                 }),
             ])
