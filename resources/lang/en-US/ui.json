@@ -356,7 +356,7 @@
         },
         "users": {
             "description": "All registered users on the system.",
-            "search_placeholder": "Search by username, display name or email...",
+            "search_placeholder": "Search by username, display name or email…",
             "create": "Create User",
             "id": "ID",
             "email": "Email",

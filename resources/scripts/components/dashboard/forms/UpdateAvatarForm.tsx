@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
 import { useStoreActions, useStoreState } from 'easy-peasy';
+import { useRef, useState } from 'react';
 import http, { httpErrorToHuman } from '@/api/http';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
@@ -17,7 +17,10 @@ const UpdateAvatarForm = () => {
         if (busy) return;
         setError('');
         setMessage('');
-        if (file && (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)) {
+        if (
+            file &&
+            (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)
+        ) {
             setError(t('account.avatar.invalid'));
             return;
         }
@@ -51,22 +54,40 @@ const UpdateAvatarForm = () => {
                 <div className='flex flex-col gap-2'>
                     <p className='text-sm text-zinc-400'>{t('account.avatar.description')}</p>
                     <div className='flex flex-wrap gap-2'>
-                        <Button type='button' variant='secondary' size='sm' disabled={busy} onClick={() => input.current?.click()}>
+                        <Button
+                            type='button'
+                            variant='secondary'
+                            size='sm'
+                            disabled={busy}
+                            onClick={() => input.current?.click()}
+                        >
                             {t('account.avatar.upload')}
                         </Button>
                         {user?.avatarUrl && (
-                            <Button type='button' variant='secondary' size='sm' disabled={busy} onClick={() => void save()}>
+                            <Button
+                                type='button'
+                                variant='secondary'
+                                size='sm'
+                                disabled={busy}
+                                onClick={() => void save()}
+                            >
                                 {t('account.avatar.remove')}
                             </Button>
                         )}
                     </div>
                 </div>
             </div>
-            <input ref={input} type='file' accept='image/jpeg,image/png,image/webp' className='hidden' onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                if (file) void save(file);
-            }} />
+            <input
+                ref={input}
+                type='file'
+                accept='image/jpeg,image/png,image/webp'
+                className='hidden'
+                onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+                    event.currentTarget.value = '';
+                    if (file) void save(file);
+                }}
+            />
             {error && <p role='alert' className='text-sm text-red-400'>{error}</p>}
             {message && <p role='status' className='text-sm text-zinc-300'>{message}</p>}
         </div>

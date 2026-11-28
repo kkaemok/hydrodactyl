@@ -71,7 +71,7 @@ const EditUserContainer = () => {
                     <div className='flex items-center gap-4 rounded-xl border border-[#ffffff10] bg-[#ffffff08] px-4 py-4'>
                         <div className='flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#ffffff11]'>
                             {subuser.image ? (
-                                <img className='h-full w-full object-cover' src={`${subuser.image}?s=400`} alt='' />
+                                <img className='h-full w-full object-cover' src={subuser.image} alt='' />
                             ) : (
                                 <Person width={22} height={22} fill='currentColor' className='text-zinc-400' />
                             )}

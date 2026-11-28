@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
-import UpdateAvatarForm from '@/components/dashboard/forms/UpdateAvatarForm';
 import AppearanceSettings from '@/components/dashboard/AppearanceSettings';
 import ConfigureTwoFactorForm from '@/components/dashboard/forms/ConfigureTwoFactorForm';
+import UpdateAvatarForm from '@/components/dashboard/forms/UpdateAvatarForm';
 import UpdateEmailAddressForm from '@/components/dashboard/forms/UpdateEmailAddressForm';
 import UpdateNameForm from '@/components/dashboard/forms/UpdateNameForm';
 import UpdatePasswordForm from '@/components/dashboard/forms/UpdatePasswordForm';
