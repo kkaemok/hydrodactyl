@@ -104,6 +104,9 @@ interface ExtendedWindow extends Window {
         uuid: string;
         username: string;
         email: string;
+        avatar_url?: string | null;
+        name_first?: string | null;
+        name_last?: string | null;
 
         root_admin: boolean;
         use_totp: boolean;
@@ -324,6 +327,9 @@ const AdminApp = () => {
             uuid: HydrodactylUser.uuid,
             username: HydrodactylUser.username,
             email: HydrodactylUser.email,
+            avatarUrl: HydrodactylUser.avatar_url,
+            firstName: HydrodactylUser.name_first ?? '',
+            lastName: HydrodactylUser.name_last ?? '',
             language: HydrodactylUser.language,
             rootAdmin: HydrodactylUser.root_admin,
             useTotp: HydrodactylUser.use_totp,

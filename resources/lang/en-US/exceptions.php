@@ -48,7 +48,8 @@ return [
         ],
     ],
     'subusers' => [
-        'no_account_found' => 'No account uses that username. Enter their email to invite them.',
+        'no_account_found' => 'No account uses that username or display name. Enter their email to invite them.',
+        'ambiguous_name' => 'More than one account has that display name. Enter their unique username or email instead.',
         'editing_self' => 'Editing your own subuser account is not permitted.',
         'user_is_owner' => 'You cannot add the server owner as a subuser for this server.',
         'subuser_exists' => 'A user with that email address is already assigned as a subuser for this server.',

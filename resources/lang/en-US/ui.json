@@ -147,6 +147,15 @@
         }
     },
     "account": {
+        "avatar": {
+            "title": "Profile picture",
+            "description": "Upload a JPEG, PNG or WebP image up to 2 MB and 2048 × 2048 pixels.",
+            "upload": "Upload picture",
+            "remove": "Remove picture",
+            "saved": "Profile picture updated.",
+            "removed": "Profile picture removed.",
+            "invalid": "Choose a JPEG, PNG or WebP image up to 2 MB."
+        },
         "activity": {
             "adjust_filters": "Adjust Filters",
             "all_events": "All Events",
@@ -347,7 +356,7 @@
         },
         "users": {
             "description": "All registered users on the system.",
-            "search_placeholder": "Search by username or email...",
+            "search_placeholder": "Search by username, display name or email…",
             "create": "Create User",
             "id": "ID",
             "email": "Email",
@@ -729,7 +738,7 @@
             "delete": "Delete Server",
             "delete_confirm": "Are you sure you want to delete this server? There is no going back, all data will immediately be removed.",
             "no_owner": "No owner selected",
-            "owner_search_placeholder": "Search by email to choose an owner…",
+            "owner_search_placeholder": "Search by username, display name or email…",
             "internal_identifier": "Internal Identifier",
             "external_identifier": "External Identifier",
             "not_set": "Not Set",
@@ -2374,12 +2383,12 @@
             "empty_title": "No users found",
             "grant_all": "Grant all",
             "grant_group_aria": "Grant every {{name}} permission",
-            "identifier_description": "An existing username, or an email to invite someone new.",
-            "identifier_hint": "Enter a username or email below.",
-            "identifier_label": "Username or email",
+            "identifier_description": "Enter an existing username or full display name, or an email to invite someone new.",
+            "identifier_hint": "Enter a username, display name or email below.",
+            "identifier_label": "Username, display name or email",
             "identifier_max": "That is too long.",
             "identifier_placeholder": "username or email",
-            "identifier_required": "Enter a username or email address.",
+            "identifier_required": "Enter a username, display name or email address.",
             "invite": "Invite",
             "invite_user": "Invite User",
             "mfa_disabled": "MFA Disabled",

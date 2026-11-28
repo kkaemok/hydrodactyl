@@ -165,7 +165,7 @@ class CreateServerSubuserTest extends ClientApiIntegrationTestCase
 
         $response->assertStatus(Response::HTTP_BAD_REQUEST);
         $response->assertJsonPath('errors.0.code', 'DisplayException');
-        $response->assertJsonPath('errors.0.detail', 'No account uses that username. Enter their email to invite them.');
+        $response->assertJsonPath('errors.0.detail', 'No account uses that username or display name. Enter their email to invite them.');
     }
 
     /**
@@ -195,6 +195,26 @@ class CreateServerSubuserTest extends ClientApiIntegrationTestCase
         $response->assertStatus(Response::HTTP_BAD_REQUEST);
         $response->assertJsonPath('errors.0.code', 'ServerSubuserExistsException');
         $response->assertJsonPath('errors.0.detail', 'A user with that email address is already assigned as a subuser for this server.');
+    }
+
+    public function testExistingDisplayNameCanBeUsed(): void
+    {
+        [$user, $server] = $this->generateTestAccount();
+        $existing = User::factory()->create(['name_first' => 'Hydro', 'name_last' => 'Tester']);
+        $this->actingAs($user)->postJson($this->link($server) . '/users', [
+            'email' => 'Hydro Tester',
+            'permissions' => [Permission::ACTION_USER_CREATE],
+        ])->assertOk()->assertJsonPath('attributes.uuid', $existing->uuid);
+    }
+
+    public function testDuplicateDisplayNameIsRejected(): void
+    {
+        [$user, $server] = $this->generateTestAccount();
+        User::factory()->count(2)->create(['name_first' => 'Duplicate', 'name_last' => 'Name']);
+        $this->actingAs($user)->postJson($this->link($server) . '/users', [
+            'email' => 'Duplicate Name',
+            'permissions' => [Permission::ACTION_USER_CREATE],
+        ])->assertStatus(Response::HTTP_BAD_REQUEST);
     }
 
     public static function permissionsDataProvider(): array

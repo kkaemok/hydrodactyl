@@ -72,7 +72,7 @@ class SubuserController extends ClientApiController
 
         Activity::event('server:subuser.create')
             ->subject($response->user)
-            ->property(['email' => $request->input('email'), 'permissions' => $this->getDefaultPermissions($request)])
+            ->property(['email' => $response->user->email, 'permissions' => $this->getDefaultPermissions($request)])
             ->log();
 
         return $this->fractal->item($response)

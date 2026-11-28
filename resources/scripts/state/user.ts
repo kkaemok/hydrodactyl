@@ -7,6 +7,7 @@ export interface UserData {
     uuid: string;
     username: string;
     email: string;
+    avatarUrl?: string | null;
     firstName: string;
     lastName: string;
     language: string;
