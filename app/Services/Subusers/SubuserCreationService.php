@@ -4,6 +4,7 @@ namespace Pterodactyl\Services\Subusers;
 
 use Illuminate\Support\Str;
 use Pterodactyl\Models\Server;
+use Pterodactyl\Models\User;
 use Pterodactyl\Models\Subuser;
 use Illuminate\Database\ConnectionInterface;
 use Pterodactyl\Services\Users\UserCreationService;
@@ -48,22 +49,42 @@ class SubuserCreationService
                 try {
                     $user = $this->userRepository->findFirstWhere([['username', '=', mb_strtolower($identifier)]]);
                 } catch (RecordNotFoundException) {
-                    // FUCK YOU LARAVEL
-                    if (!preg_match('/^.+@.+\..+$/', $identifier)) {
-                        throw new DisplayException(__('exceptions.subusers.no_account_found'));
+                    if (!filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+                        // Exact full display names only: never pick an arbitrary account.
+                        $name = mb_strtolower($identifier);
+                        $matches = User::query()->where(function ($query) use ($name) {
+                            $query->where(function ($query) use ($name) {
+                                $query->whereRaw('LOWER(TRIM(name_first)) = ?', [$name])
+                                    ->where(fn ($query) => $query->whereNull('name_last')->orWhereRaw("TRIM(name_last) = ''"));
+                            });
+
+                            for ($offset = mb_strpos($name, ' '); $offset !== false; $offset = mb_strpos($name, ' ', $offset + 1)) {
+                                $first = trim(mb_substr($name, 0, $offset));
+                                $last = trim(mb_substr($name, $offset + 1));
+                                $query->orWhere(fn ($query) => $query
+                                    ->whereRaw('LOWER(TRIM(name_first)) = ?', [$first])
+                                    ->whereRaw('LOWER(TRIM(name_last)) = ?', [$last]));
+                            }
+                        })->limit(2)->get();
+
+                        if ($matches->count() > 1) {
+                            throw new DisplayException(__('exceptions.subusers.ambiguous_name'));
+                        }
+                        if ($matches->isEmpty()) {
+                            throw new DisplayException(__('exceptions.subusers.no_account_found'));
+                        }
+                        $user = $matches->first();
+                    } else {
+                        $username = substr(preg_replace('/([^\w\.-]+)/', '', strtok($identifier, '@')), 0, 64) . Str::random(3);
+
+                        $user = $this->userCreationService->handle([
+                            'email' => $identifier,
+                            'username' => $username,
+                            'name_first' => 'Server',
+                            'name_last' => 'Subuser',
+                            'root_admin' => false,
+                        ]);
                     }
-
-                    // Just cap the username generated at 64 characters at most and then append a random string
-                    // to the end to make it "unique"...
-                    $username = substr(preg_replace('/([^\w\.-]+)/', '', strtok($identifier, '@')), 0, 64) . Str::random(3);
-
-                    $user = $this->userCreationService->handle([
-                        'email' => $identifier,
-                        'username' => $username,
-                        'name_first' => 'Server',
-                        'name_last' => 'Subuser',
-                        'root_admin' => false,
-                    ]);
                 }
             }
 
