@@ -46,6 +46,7 @@ interface UserDropdownProps {
 export default function UserDropdown({ serverId, admin = false }: UserDropdownProps) {
     const rootAdmin = useStoreState((state) => state.user.data?.rootAdmin);
     const email = useStoreState((state) => state.user.data?.email);
+    const avatarUrl = useStoreState((state) => state.user.data?.avatarUrl);
     const navigate = useNavigate();
     const { t } = useTranslation();
     const [emailHash, setEmailHash] = useState<string>('');
@@ -143,7 +144,7 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
                     <div className='flex flex-row items-center gap-1.5'>
                         <div className='grid aspect-square size-5 place-content-center overflow-hidden rounded-full border border-mocha-400 bg-mocha-400'>
                             <img
-                                src={`https://www.gravatar.com/avatar/${emailHash}?d=identicon&s=32`}
+                                src={avatarUrl || `https://www.gravatar.com/avatar/${emailHash}?d=identicon&s=32`}
                                 alt={t('panel.user_avatar')}
                                 className='w-full h-full object-cover'
                                 draggable={false}

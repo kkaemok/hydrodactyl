@@ -147,6 +147,15 @@
         }
     },
     "account": {
+        "avatar": {
+            "title": "Profile picture",
+            "description": "Upload a JPEG, PNG or WebP image up to 2 MB and 2048 × 2048 pixels.",
+            "upload": "Upload picture",
+            "remove": "Remove picture",
+            "saved": "Profile picture updated.",
+            "removed": "Profile picture removed.",
+            "invalid": "Choose a JPEG, PNG or WebP image up to 2 MB."
+        },
         "activity": {
             "adjust_filters": "Adjust Filters",
             "all_events": "All Events",

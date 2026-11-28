@@ -28,7 +28,7 @@ const UserRow = ({ subuser }: Props) => {
         <div className='flex items-center gap-3 w-full'>
             <div className='flex-shrink-0 w-9 h-9 rounded-lg bg-[#ffffff11] flex items-center justify-center overflow-hidden'>
                 {subuser.image ? (
-                    <img className='w-full h-full object-cover' src={`${subuser.image}?s=400`} alt='' />
+                    <img className='w-full h-full object-cover' src={subuser.image} alt='' />
                 ) : (
                     <Person width={22} height={22} fill='currentColor' className='text-zinc-400' />
                 )}

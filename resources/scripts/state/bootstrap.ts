@@ -8,6 +8,7 @@ export interface ExtendedWindow extends Window {
         uuid: string;
         username: string;
         email: string;
+        avatar_url?: string | null;
         name_first?: string | null;
         name_last?: string | null;
 
@@ -32,6 +33,7 @@ export function hydrateStore(): void {
             uuid: HydrodactylUser.uuid,
             username: HydrodactylUser.username,
             email: HydrodactylUser.email,
+            avatarUrl: HydrodactylUser.avatar_url,
             firstName: HydrodactylUser.name_first ?? '',
             lastName: HydrodactylUser.name_last ?? '',
             language: HydrodactylUser.language,

@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import UpdateAvatarForm from '@/components/dashboard/forms/UpdateAvatarForm';
 import AppearanceSettings from '@/components/dashboard/AppearanceSettings';
 import ConfigureTwoFactorForm from '@/components/dashboard/forms/ConfigureTwoFactorForm';
 import UpdateEmailAddressForm from '@/components/dashboard/forms/UpdateEmailAddressForm';
@@ -36,6 +37,9 @@ const AccountOverviewContainer = () => {
 
                 <div className='flex flex-col w-full h-full gap-4 '>
                     <AppearanceSettings />
+                    <ContentBox title={t('account.avatar.title')}>
+                        <UpdateAvatarForm />
+                    </ContentBox>
                     <div
                         className='transform-gpu skeleton-anim-2'
                         style={{
