@@ -17,11 +17,8 @@ const UpdateAvatarForm = () => {
         if (busy) return;
         setError('');
         setMessage('');
-        if (
-            file &&
-            (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)
-        ) {
-            setError(t('account.avatar.invalid'));
+        if (file && (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)) {
+            setError(t('ui.account.avatar.invalid'));
             return;
         }
 
@@ -33,7 +30,7 @@ const UpdateAvatarForm = () => {
                 ? await http.post('/api/client/account/avatar', data)
                 : await http.delete('/api/client/account/avatar');
             updateUserData({ avatarUrl: result.data.avatar_url });
-            setMessage(t(file ? 'account.avatar.saved' : 'account.avatar.removed'));
+            setMessage(t(file ? 'ui.account.avatar.saved' : 'ui.account.avatar.removed'));
         } catch (err) {
             setError(httpErrorToHuman(err as Parameters<typeof httpErrorToHuman>[0]));
         } finally {
@@ -46,13 +43,13 @@ const UpdateAvatarForm = () => {
             <div className='flex items-center gap-4'>
                 <div className='flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-mocha-400 text-xl text-cream-100'>
                     {user?.avatarUrl ? (
-                        <img src={user.avatarUrl} alt={t('panel.user_avatar')} className='size-full object-cover' />
+                        <img src={user.avatarUrl} alt={t('ui.panel.user_avatar')} className='size-full object-cover' />
                     ) : (
                         user?.username?.slice(0, 1).toUpperCase()
                     )}
                 </div>
                 <div className='flex flex-col gap-2'>
-                    <p className='text-sm text-zinc-400'>{t('account.avatar.description')}</p>
+                    <p className='text-sm text-zinc-400'>{t('ui.account.avatar.description')}</p>
                     <div className='flex flex-wrap gap-2'>
                         <Button
                             type='button'
@@ -61,7 +58,7 @@ const UpdateAvatarForm = () => {
                             disabled={busy}
                             onClick={() => input.current?.click()}
                         >
-                            {t('account.avatar.upload')}
+                            {t('ui.account.avatar.upload')}
                         </Button>
                         {user?.avatarUrl && (
                             <Button
@@ -71,7 +68,7 @@ const UpdateAvatarForm = () => {
                                 disabled={busy}
                                 onClick={() => void save()}
                             >
-                                {t('account.avatar.remove')}
+                                {t('ui.account.avatar.remove')}
                             </Button>
                         )}
                     </div>
@@ -88,8 +85,16 @@ const UpdateAvatarForm = () => {
                     if (file) void save(file);
                 }}
             />
-            {error && <p role='alert' className='text-sm text-red-400'>{error}</p>}
-            {message && <p role='status' className='text-sm text-zinc-300'>{message}</p>}
+            {error && (
+                <p role='alert' className='text-sm text-red-400'>
+                    {error}
+                </p>
+            )}
+            {message && (
+                <p role='status' className='text-sm text-zinc-300'>
+                    {message}
+                </p>
+            )}
         </div>
     );
 };
