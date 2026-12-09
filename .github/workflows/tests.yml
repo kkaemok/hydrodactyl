@@ -7,11 +7,14 @@ on:
 jobs:
   frontend:
     name: Frontend checks
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check L.B update script syntax
+        run: bash -n bin/lb-update.sh
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -173,7 +176,7 @@ jobs:
   build-dev:
     if: github.event_name == 'push'
     needs: [ frontend, tests, translations ]
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
