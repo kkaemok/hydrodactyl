@@ -54,7 +54,9 @@ const OwnerSelect = ({
                             <span className='text-cream-100'>
                                 {[user.name_first, user.name_last].filter(Boolean).join(' ') || user.username}
                             </span>{' '}
-                            <span className='text-cream-400/60'>(@{user.username} · {user.email})</span>
+                            <span className='text-cream-400/60'>
+                                (@{user.username} · {user.email})
+                            </span>
                         </button>
                     ))}
                     {!isValidating && results.length === 0 && (

@@ -18,14 +18,6 @@ import { useTranslation } from '@/i18n/I18nProvider';
 
 const setting = (field: TranslationField | 'api_key') => `hydrodactyl:translations:stored_${field}`;
 
-/** The .env variable that overrides each panel setting. */
-const ENV_NAMES: Record<TranslationField, string> = {
-    api_url: 'TOLGEE_API_URL',
-    project_id: 'TOLGEE_PROJECT_ID',
-    cdn_url: 'TRANSLATIONS_CDN_URL',
-    timeout: 'TRANSLATIONS_CDN_TIMEOUT',
-};
-
 const statusClass: Record<TranslationPullResult['status'], string> = {
     updated: 'text-green-400',
     unchanged: 'text-zinc-400',
@@ -162,14 +154,11 @@ const ConnectionForm = ({ settings, onSaved }: { settings: TranslationValues; on
         void save(payload, t('ui.admin.settings.saved'));
     };
 
-    const textField = (field: TranslationField, label: string, hint: string, type = 'text') => {
+    const textField = (field: TranslationField, label: string, type = 'text') => {
         const { env, default: fallback } = settings.fields[field];
 
         return (
-            <Field
-                label={label}
-                error={errors[setting(field)]}
-            >
+            <Field label={label} error={errors[setting(field)]}>
                 <Input.Text
                     type={type}
                     autoComplete='off'
@@ -197,20 +186,12 @@ const ConnectionForm = ({ settings, onSaved }: { settings: TranslationValues; on
                 <p className='text-sm text-zinc-400'>{t('ui.admin.settings.translations_connection_description')}</p>
             </div>
 
-            {textField(
-                'api_url',
-                t('ui.admin.settings.translations_site_url'),
-                'url',
-            )}
+            {textField('api_url', t('ui.admin.settings.translations_site_url'), 'url')}
 
             <Field
                 label={t('ui.admin.settings.translations_api_key')}
                 error={errors[setting('api_key')]}
-                hint={
-                    keyEditable
-                        ? ''
-                        : t('ui.admin.settings.translations_api_key_env')
-                }
+                hint={keyEditable ? '' : t('ui.admin.settings.translations_api_key_env')}
             >
                 <Input.Text
                     type='password'
@@ -227,22 +208,11 @@ const ConnectionForm = ({ settings, onSaved }: { settings: TranslationValues; on
             </Field>
 
             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                {textField(
-                    'project_id',
-                    t('ui.admin.settings.translations_project_id'),
-                )}
-                {textField(
-                    'timeout',
-                    t('ui.admin.settings.translations_timeout'),
-                    'number',
-                )}
+                {textField('project_id', t('ui.admin.settings.translations_project_id'))}
+                {textField('timeout', t('ui.admin.settings.translations_timeout'), 'number')}
             </div>
 
-            {textField(
-                'cdn_url',
-                t('ui.admin.settings.translations_cdn_url'),
-                'url',
-            )}
+            {textField('cdn_url', t('ui.admin.settings.translations_cdn_url'), 'url')}
 
             <div className='flex justify-end gap-2'>
                 {(apiKey.trim() !== '' || settings.api_key_saved || settings.api_key_from_env) && (

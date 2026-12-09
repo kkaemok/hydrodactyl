@@ -289,7 +289,7 @@ class TranslationsControllerTest extends IntegrationTestCase
     private function fakeTolgee(int $status = 200): void
     {
         Http::fake([
-            'tolgee.example.test/v2/projects/languages*' => $status === 200
+            'tolgee.example.test/v2/projects/37001/languages*' => $status === 200
                 ? Http::response(['_embedded' => ['languages' => [['tag' => 'de-DE'], ['tag' => 'en-US']]]])
                 : Http::response(['code' => 'unauthenticated'], $status),
         ]);

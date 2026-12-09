@@ -77,7 +77,7 @@ class AvatarController extends ClientApiController
 
     private function replace(Request $request, ?string $path): ?string
     {
-        return DB::transaction(function () use ($request, $path) {
+        $old = DB::transaction(function () use ($request, $path) {
             $user = User::query()->lockForUpdate()->findOrFail($request->user()->id);
             $old = $user->avatar_path;
             $user->avatar_path = $path;
@@ -85,5 +85,10 @@ class AvatarController extends ClientApiController
 
             return $old;
         });
+
+        // The authentication guard can retain the same model across requests.
+        $request->user()->refresh();
+
+        return $old;
     }
 }

@@ -33,6 +33,9 @@ class TranslationPullServiceTest extends TestCase
         config()->set('hydrodactyl.translations.stored_api_key', '');
         config()->set('hydrodactyl.translations.api_url', 'https://tolgee.example.test');
         config()->set('hydrodactyl.translations.project_id', null);
+        config()->set('hydrodactyl.translations.stored_project_id', '');
+        config()->set('hydrodactyl.translations.defaults.project_id', '');
+        Http::preventStrayRequests();
     }
 
     public function tearDown(): void

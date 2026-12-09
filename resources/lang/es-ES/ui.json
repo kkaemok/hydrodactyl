@@ -5570,7 +5570,13 @@
             "revert_docker_image_confirm": "Debes confirmar que entiendes que esta acción no se puede deshacer sin la ayuda de un administrador.",
             "subdomain_invalid_characters": "El subdominio contiene caracteres no válidos.",
             "subdomain_reserved": "Este subdominio está reservado y no se puede utilizar.",
-            "subdomain_taken": "Este subdominio ya está en uso."
+            "subdomain_taken": "Este subdominio ya está en uso.",
+            "passkey_origin_invalid": "Los orígenes de las llaves de acceso deben ser orígenes HTTP(S) absolutos sin ruta.",
+            "passkey_origin_not_in_relying_party": "Los orígenes de las llaves de acceso deben pertenecer al dominio de la parte de confianza.",
+            "passkey_relying_party_id_invalid": "El ID de la parte de confianza debe ser un nombre de dominio válido, sin esquema, ruta, puerto ni dirección IP.",
+            "passkey_limit_reached": "Has alcanzado el límite de llaves de acceso (:max). Elimina una antes de añadir otra.",
+            "passkey_name_taken": "Ya tienes una llave de acceso con este nombre.",
+            "passkey_origin_https_required": "Solo se permiten orígenes HTTPS. HTTP solo se permite para localhost."
         },
         "max": {
             "array": "El campo :attribute no debe tener más de :max elementos.",

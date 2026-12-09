@@ -17,10 +17,7 @@ const UpdateAvatarForm = () => {
         if (busy) return;
         setError('');
         setMessage('');
-        if (
-            file &&
-            (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)
-        ) {
+        if (file && (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)) {
             setError(t('ui.account.avatar.invalid'));
             return;
         }
@@ -88,8 +85,16 @@ const UpdateAvatarForm = () => {
                     if (file) void save(file);
                 }}
             />
-            {error && <p role='alert' className='text-sm text-red-400'>{error}</p>}
-            {message && <p role='status' className='text-sm text-zinc-300'>{message}</p>}
+            {error && (
+                <p role='alert' className='text-sm text-red-400'>
+                    {error}
+                </p>
+            )}
+            {message && (
+                <p role='status' className='text-sm text-zinc-300'>
+                    {message}
+                </p>
+            )}
         </div>
     );
 };
