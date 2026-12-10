@@ -95,14 +95,7 @@ const MassActionsBar = () => {
                     )}
                 </ul>
             </Dialog.Confirm>
-            {showMove && (
-                <MoveFileModal
-                    files={selectedFiles}
-                    visible
-                    appear
-                    onDismissed={() => setShowMove(false)}
-                />
-            )}
+            {showMove && <MoveFileModal files={selectedFiles} visible appear onDismissed={() => setShowMove(false)} />}
             <FadeTransition duration='duration-75' show={selectedFiles.length > 0} appear unmount>
                 <div
                     className={

@@ -122,12 +122,7 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                 ) : modal === 'move' ? (
                     <MoveFileModal visible appear files={[file.name]} onDismissed={() => setModal(null)} />
                 ) : (
-                    <RenameFileModal
-                        visible
-                        appear
-                        files={[file.name]}
-                        onDismissed={() => setModal(null)}
-                    />
+                    <RenameFileModal visible appear files={[file.name]} onDismissed={() => setModal(null)} />
                 )
             ) : null}
             <ContextMenuContent className='flex flex-col gap-1'>

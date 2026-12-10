@@ -16,7 +16,12 @@ type Props = RequiredModalProps & { files: string[] };
 const absolute = (path: string) => join('/', path);
 const relative = (path: string) => absolute(path).slice(1);
 const validName = (name: string) =>
-    name.length > 0 && name !== '.' && name !== '..' && !name.includes('/') && !name.includes('\\') && !name.includes('\0');
+    name.length > 0 &&
+    name !== '.' &&
+    name !== '..' &&
+    !name.includes('/') &&
+    !name.includes('\\') &&
+    !name.includes('\0');
 
 const MoveFileModal = ({ files, ...props }: Props) => {
     const { t } = useTranslation();
@@ -34,6 +39,7 @@ const MoveFileModal = ({ files, ...props }: Props) => {
     const [folderName, setFolderName] = useState('');
     const [revision, setRevision] = useState(0);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: revision triggers an explicit directory refresh
     useEffect(() => {
         let active = true;
         loadDirectory(uuid, destination)
@@ -52,7 +58,7 @@ const MoveFileModal = ({ files, ...props }: Props) => {
     const selectedPaths = selection.map((name) => join(source, name));
     const invalidDestination =
         destination === source ||
-        selectedPaths.some((path) => destination === path || destination.startsWith(path + '/'));
+        selectedPaths.some((path) => destination === path || destination.startsWith(`${path}/`));
     const conflict = entries?.some((entry) => selection.includes(entry.name)) ?? false;
     const navigate = (path: string) => {
         setError('');
@@ -90,7 +96,10 @@ const MoveFileModal = ({ files, ...props }: Props) => {
             await renameFiles(
                 uuid,
                 '/',
-                selection.map((name) => ({ from: relative(join(source, name)), to: relative(join(destination, name)) })),
+                selection.map((name) => ({
+                    from: relative(join(source, name)),
+                    to: relative(join(destination, name)),
+                })),
             );
             setSelectedFiles([]);
             await mutate();
@@ -103,20 +112,36 @@ const MoveFileModal = ({ files, ...props }: Props) => {
         }
     };
 
-    const folders = entries?.filter((entry) => !entry.isFile && !entry.isSymlink).sort((a, b) => a.name.localeCompare(b.name));
+    const folders = entries
+        ?.filter((entry) => !entry.isFile && !entry.isSymlink)
+        .sort((a, b) => a.name.localeCompare(b.name));
     return (
         <Modal {...props} title={t('ui.server.files.moving_title')} dismissable={!busy} showSpinnerOverlay={busy}>
             <div className='w-full space-y-3'>
                 <p className='text-sm text-zinc-400'>{selection.join(', ')}</p>
-                <p className='text-sm break-all'>{t('ui.server.files.move_destination')}: {destination}</p>
+                <p className='text-sm break-all'>
+                    {t('ui.server.files.move_destination')}: {destination}
+                </p>
                 <div className='flex gap-2'>
                     <Button variant='secondary' disabled={busy || destination === '/'} onClick={() => navigate('/')}>
                         /
                     </Button>
-                    <Button variant='secondary' disabled={busy || destination === '/'} onClick={() => navigate(dirname(destination))}>
+                    <Button
+                        variant='secondary'
+                        disabled={busy || destination === '/'}
+                        onClick={() => navigate(dirname(destination))}
+                    >
                         {t('ui.server.files.move_parent')}
                     </Button>
-                    <Button variant='secondary' disabled={busy} onClick={() => { setError(''); setListing(null); setRevision((value) => value + 1); }}>
+                    <Button
+                        variant='secondary'
+                        disabled={busy}
+                        onClick={() => {
+                            setError('');
+                            setListing(null);
+                            setRevision((value) => value + 1);
+                        }}
+                    >
                         {t('ui.server.files.move_retry')}
                     </Button>
                 </div>
@@ -132,7 +157,9 @@ const MoveFileModal = ({ files, ...props }: Props) => {
                             {folder.name}/
                         </button>
                     ))}
-                    {folders?.length === 0 && <p className='p-3 text-sm text-zinc-400'>{t('ui.server.files.move_no_folders')}</p>}
+                    {folders?.length === 0 && (
+                        <p className='p-3 text-sm text-zinc-400'>{t('ui.server.files.move_no_folders')}</p>
+                    )}
                     {!entries && !error && <p className='p-3 text-sm'>…</p>}
                 </div>
                 {canCreate && (
@@ -145,17 +172,35 @@ const MoveFileModal = ({ files, ...props }: Props) => {
                             disabled={busy}
                             onChange={(event) => setFolderName(event.target.value)}
                         />
-                        <Button variant='secondary' disabled={busy || !validName(folderName) || !entries} onClick={makeFolder}>
+                        <Button
+                            variant='secondary'
+                            disabled={busy || !validName(folderName) || !entries}
+                            onClick={makeFolder}
+                        >
                             {t('ui.common.create')}
                         </Button>
                     </div>
                 )}
-                {invalidDestination && <p className='text-sm text-zinc-400'>{t('ui.server.files.move_invalid_destination')}</p>}
-                {!invalidDestination && conflict && <p className='text-sm text-red-400'>{t('ui.server.files.move_conflict')}</p>}
-                {error && <p role='alert' className='text-sm text-red-400'>{error}</p>}
+                {invalidDestination && (
+                    <p className='text-sm text-zinc-400'>{t('ui.server.files.move_invalid_destination')}</p>
+                )}
+                {!invalidDestination && conflict && (
+                    <p className='text-sm text-red-400'>{t('ui.server.files.move_conflict')}</p>
+                )}
+                {error && (
+                    <p role='alert' className='text-sm text-red-400'>
+                        {error}
+                    </p>
+                )}
                 <div className='flex justify-end gap-2'>
-                    <Button variant='secondary' disabled={busy} onClick={props.onDismissed}>{t('ui.common.cancel')}</Button>
-                    <Button variant='attention' disabled={busy || !entries || invalidDestination || conflict || !selection.every(validName)} onClick={move}>
+                    <Button variant='secondary' disabled={busy} onClick={props.onDismissed}>
+                        {t('ui.common.cancel')}
+                    </Button>
+                    <Button
+                        variant='attention'
+                        disabled={busy || !entries || invalidDestination || conflict || !selection.every(validName)}
+                        onClick={move}
+                    >
                         {t('ui.server.files.move_here')}
                     </Button>
                 </div>
