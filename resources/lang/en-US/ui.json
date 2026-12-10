@@ -4553,7 +4553,16 @@
                 "move_invalid_destination": "Choose a different folder outside the selected folders.",
                 "move_retry": "Retry",
                 "move_folder_name": "New folder name",
-                "move_no_folders": "No folders in this directory."
+                "move_no_folders": "No folders in this directory.",
+                "cross_copy_title": "Copy to another server",
+                "cross_copy_target": "Destination server",
+                "cross_copy_select": "Select a server",
+                "cross_copy_here": "Copy here",
+                "cross_copy_notice": "The original file is kept. Maximum file size: 64 MiB.",
+                "cross_copy_permissions": "You do not have the required file permissions on this server.",
+                "cross_copy_size": "This file exceeds the 64 MiB transfer limit.",
+                "cross_copy_success": "File copied and verified.",
+                "cross_copy_no_targets": "No other servers on this page."
             },
             "header": {
                 "cpu": "CPU",
