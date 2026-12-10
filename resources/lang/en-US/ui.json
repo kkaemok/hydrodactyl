@@ -4545,7 +4545,15 @@
                 "uploading_one": "{count} file is uploading — click to view",
                 "uploading_other": "{count} files are uploading — click to view",
                 "uploads_description": "Files are transferring to your server.",
-                "uploads_title": "File Uploads"
+                "uploads_title": "File Uploads",
+                "move_destination": "Destination folder",
+                "move_parent": "Parent folder",
+                "move_here": "Move here",
+                "move_conflict": "A file or folder with that name already exists in the destination.",
+                "move_invalid_destination": "Choose a different folder outside the selected folders.",
+                "move_retry": "Retry",
+                "move_folder_name": "New folder name",
+                "move_no_folders": "No folders in this directory."
             },
             "header": {
                 "cpu": "CPU",

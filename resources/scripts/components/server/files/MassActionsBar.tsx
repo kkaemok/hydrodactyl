@@ -5,7 +5,7 @@ import { Dialog } from '@/components/elements/dialog';
 import Spinner from '@/components/elements/Spinner';
 import SpinnerOverlay from '@/components/elements/SpinnerOverlay';
 import FadeTransition from '@/components/elements/transitions/FadeTransition';
-import RenameFileModal from '@/components/server/files/RenameFileModal';
+import MoveFileModal from '@/components/server/files/MoveFileModal';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
 import useFileManagerSwr from '@/plugins/useFileManagerSwr';
@@ -96,11 +96,10 @@ const MassActionsBar = () => {
                 </ul>
             </Dialog.Confirm>
             {showMove && (
-                <RenameFileModal
+                <MoveFileModal
                     files={selectedFiles}
                     visible
                     appear
-                    useMoveTerminology
                     onDismissed={() => setShowMove(false)}
                 />
             )}

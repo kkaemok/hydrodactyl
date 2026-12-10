@@ -13,6 +13,7 @@ import Can from '@/components/elements/Can';
 import { ContextMenuContent, ContextMenuItem } from '@/components/elements/ContextMenu';
 import { Dialog } from '@/components/elements/dialog';
 import ChmodFileModal from '@/components/server/files/ChmodFileModal';
+import MoveFileModal from '@/components/server/files/MoveFileModal';
 import RenameFileModal from '@/components/server/files/RenameFileModal';
 import { useTranslation } from '@/i18n/I18nProvider';
 import useFileManagerSwr from '@/plugins/useFileManagerSwr';
@@ -118,12 +119,13 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                         files={[{ file: file.name, mode: file.modeBits }]}
                         onDismissed={() => setModal(null)}
                     />
+                ) : modal === 'move' ? (
+                    <MoveFileModal visible appear files={[file.name]} onDismissed={() => setModal(null)} />
                 ) : (
                     <RenameFileModal
                         visible
                         appear
                         files={[file.name]}
-                        useMoveTerminology={modal === 'move'}
                         onDismissed={() => setModal(null)}
                     />
                 )
