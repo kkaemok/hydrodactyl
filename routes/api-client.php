@@ -102,6 +102,9 @@ Route::group([
 
     Route::post('/webhook', [Client\ServerController::class, 'webhook']);
 
+    Route::post('/files/cross-server-copy', Client\Servers\CrossServerFileCopyController::class)
+        ->middleware('throttle:6,1');
+
     // Native plugin/mod installer (Minecraft). Browse/search are cached and
     // throttled; the actual file transfer happens via the per-daemon pull.
     Route::group(['prefix' => '/marketplace', 'middleware' => ['throttle:30,1']], function () {
