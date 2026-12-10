@@ -59,7 +59,7 @@ class CrossServerFileCopyService
         return rtrim($directory, '/') . '/' . $name;
     }
 
-    private function repository(Server $server): WingsFiles|ElytraFiles|CalagopusFiles
+    protected function repository(Server $server): WingsFiles|ElytraFiles|CalagopusFiles
     {
         $class = match ($server->node->daemonType) {
             'wings' => WingsFiles::class,
@@ -69,7 +69,7 @@ class CrossServerFileCopyService
         };
 
         // Repositories have mutable server/node context; keep separate instances.
-        return app()->make($class)->setServer($server);
+        return (new $class(app()))->setServer($server);
     }
 
     private function entry(array $entries, string $name): ?array
