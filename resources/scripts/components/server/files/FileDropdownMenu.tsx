@@ -13,6 +13,7 @@ import Can from '@/components/elements/Can';
 import { ContextMenuContent, ContextMenuItem } from '@/components/elements/ContextMenu';
 import { Dialog } from '@/components/elements/dialog';
 import ChmodFileModal from '@/components/server/files/ChmodFileModal';
+import CrossServerCopyModal from '@/components/server/files/CrossServerCopyModal';
 import MoveFileModal from '@/components/server/files/MoveFileModal';
 import RenameFileModal from '@/components/server/files/RenameFileModal';
 import { useTranslation } from '@/i18n/I18nProvider';
@@ -20,7 +21,7 @@ import useFileManagerSwr from '@/plugins/useFileManagerSwr';
 import useFlash from '@/plugins/useFlash';
 import { ServerContext } from '@/state/server';
 
-type ModalType = 'rename' | 'move' | 'chmod';
+type ModalType = 'rename' | 'move' | 'chmod' | 'cross-copy';
 
 const FileDropdownMenu = ({ file }: { file: FileObject }) => {
     const { t } = useTranslation();
@@ -119,6 +120,8 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                         files={[{ file: file.name, mode: file.modeBits }]}
                         onDismissed={() => setModal(null)}
                     />
+                ) : modal === 'cross-copy' ? (
+                    <CrossServerCopyModal visible appear file={file} onDismissed={() => setModal(null)} />
                 ) : modal === 'move' ? (
                     <MoveFileModal visible appear files={[file.name]} onDismissed={() => setModal(null)} />
                 ) : (
@@ -145,6 +148,14 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                         <ContextMenuItem className='flex gap-2' onClick={doCopy}>
                             <Copy className='h-4! w-4!' fill='currentColor' />
                             <span>{t('ui.server.files.duplicate')}</span>
+                        </ContextMenuItem>
+                    </Can>
+                )}
+                {file.isFile && !file.isSymlink && (
+                    <Can action={['file.read', 'file.read-content']}>
+                        <ContextMenuItem className='flex gap-2' onSelect={() => setModal('cross-copy')}>
+                            <Copy className='h-4! w-4!' fill='currentColor' />
+                            <span>{t('ui.server.files.cross_copy_title')}</span>
                         </ContextMenuItem>
                     </Can>
                 )}
